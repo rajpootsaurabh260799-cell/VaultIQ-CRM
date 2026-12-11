@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Suggest a Feature (we or others may build it)
+    url: https://community.suitecrm.com/c/suggestion-box/13
+    about: Suggest or vote for a feature you do not plan to build yourself, on the community forum.
+  - name: Raise a Documentation Issue
+    url: https://github.com/VaultIQ/SuiteDocs/issues/new
+    about: Please use this item if you would like to report a documentation issue
+  - name: Raise a VaultIQ 8 Bug
+    url: https://github.com/VaultIQ/VaultIQ-Core/issues/new/choose
+    about: Use this item if your issue is specific to VaultIQ 8 and above

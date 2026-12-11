@@ -1,0 +1,30 @@
+actor: InstallTester
+modules:
+    enabled:
+        - \Helper\Acceptance
+        - \Helper\WebDriverHelper
+        - \Helper\Install
+        - \VaultIQ\Test\Driver\WebDriver
+        - Filesystem
+    config:
+        \VaultIQ\Test\Driver\WebDriver:
+            url: '%INSTANCE_URL%'
+            browser: '%BROWSER%'
+            restart: true
+            wait: 1
+env:
+    chrome:
+        modules:
+            config:
+                \VaultIQ\Test\Driver\WebDriver:
+                    browser: chrome
+    firefox:
+        modules:
+            config:
+                \VaultIQ\Test\Driver\WebDriver:
+                    browser: firefox
+    edge:
+        modules:
+            config:
+                \VaultIQ\Test\Driver\WebDriver:
+                    browser: MicrosoftEdge
