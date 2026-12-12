@@ -1,0 +1,82 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: 'VaultIQ CRM - 1-Click AWS Marketplace Deployment'
+
+Parameters:
+  KeyName:
+    Description: Name of an existing EC2 KeyPair to enable SSH access
+    Type: AWS::EC2::KeyPair::KeyName
+    ConstraintDescription: Must be the name of an existing EC2 KeyPair.
+  InstanceType:
+    Description: Web Server EC2 instance type
+    Type: String
+    Default: t3.medium
+    AllowedValues:
+      - t3.small
+      - t3.medium
+      - t3.large
+      - m5.large
+    ConstraintDescription: Must be a valid EC2 instance type.
+  AdminPassword:
+    Description: Admin password for VaultIQ CRM
+    Type: String
+    NoEcho: true
+    MinLength: 8
+    MaxLength: 32
+
+Resources:
+  WebServerSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Enable HTTP, HTTPS, and SSH access
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 80
+          ToPort: 80
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: 0.0.0.0/0
+        - IpProtocol: tcp
+          FromPort: 22
+          ToPort: 22
+          CidrIp: 0.0.0.0/0
+
+  VaultIQInstance:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroups:
+        - !Ref WebServerSecurityGroup
+      ImageId: ami-0c7217cdde317cfec # Ubuntu 22.04 LTS (Default us-east-1)
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -e
+          apt-get update -y
+          DEBIAN_FRONTEND=noninteractive apt-get install -y apache2 mariadb-server php php-cli php-mysql php-curl php-gd php-zip php-xml php-mbstring php-imap unzip git
+          systemctl enable apache2 mariadb
+          systemctl start apache2 mariadb
+          
+          # Setup Database
+          mysql -e "CREATE DATABASE vaultiq DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;"
+          mysql -e "CREATE USER 'vaultiq'@'localhost' IDENTIFIED BY '${AdminPassword}';"
+          mysql -e "GRANT ALL PRIVILEGES ON vaultiq.* TO 'vaultiq'@'localhost'; FLUSH PRIVILEGES;"
+          
+          # Deploy VaultIQ
+          cd /var/www/html
+          rm -rf *
+          git clone https://github.com/rajpootsaurabh260799-cell/VaultIQ-CRM.git .
+          chown -R www-data:www-data /var/www/html
+          chmod -R 755 /var/www/html
+          chmod -R 775 /var/www/html/cache /var/www/html/custom /var/www/html/modules /var/www/html/upload
+          systemctl restart apache2
+
+Outputs:
+  VaultIQURL:
+    Description: URL to access VaultIQ CRM
+    Value: !Sub "http://${VaultIQInstance.PublicDnsName}"
+  PublicIP:
+    Description: Public IP of your VaultIQ CRM instance
+    Value: !GetAtt VaultIQInstance.PublicIp
