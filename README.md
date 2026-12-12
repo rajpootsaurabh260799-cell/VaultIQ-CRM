@@ -2,7 +2,12 @@
   <img width="180px" height="41px" src="https://vaultiq-crm.io/wp-content/uploads/2017/12/logo.png" align="right" />
 </a>
 
-# VaultIQ 7.15.2
+# VaultIQ - AI-Powered Sales Pipeline Automation & Multi-Team CRM Platform
+
+> **Enterprise CRM:** Automated Lead Scoring, Follow-Up Sequencing & Revenue Forecasting for B2B Sales Teams  
+> **End-to-End Customer Lifecycle Management:** Lead Capture, Deal Tracking, Renewal Automation & Account Intelligence  
+> **Unified CRM Automation for Multi-Region Sales Organizations:** Contacts, Pipeline, Quotes, Invoicing Handoff & Analytics  
+> *The open-source alternative for small businesses and high-growth sales teams looking for full data sovereignty.*
 
 [![contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg?style=flat)](https://github.com/VaultIQ/VaultIQ/issues)
 [![GitHub contributors](https://img.shields.io/github/contributors/VaultIQ/suitecrm)](https://github.com/VaultIQ/VaultIQ/graphs/contributors)
