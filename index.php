@@ -42,6 +42,10 @@ if (!defined('sugarEntry')) {
     define('sugarEntry', true);
 }
 
+// VaultIQ 7-Day Trial & License Enforcement
+require_once __DIR__ . '/include/VaultIQLicense.php';
+VaultIQLicense::checkLicense();
+
 include 'include/MVC/preDispatch.php';
 $startTime = microtime(true);
 require_once 'include/entryPoint.php';
